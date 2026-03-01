@@ -2,9 +2,16 @@
 
 import { motion } from 'framer-motion'
 import { Volume2, VolumeX, Menu, X } from 'lucide-react'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
+
+const heroVideos = [
+  '/hero-video-1.mp4',
+  '/hero-video-2.mp4',
+  '/hero-video-3.mp4',
+]
 
 export function Hero() {
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
   const [isMuted, setIsMuted] = useState(true)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -104,10 +111,13 @@ export function Hero() {
         className="absolute inset-0 w-full h-full object-cover scale-110"
         autoPlay
         muted
-        loop
         playsInline
+        onEnded={() => {
+          setCurrentVideoIndex((prev) => (prev + 1) % heroVideos.length)
+        }}
+        key={currentVideoIndex}
+        src={heroVideos[currentVideoIndex]}
       >
-        <source src="/hero-video.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 
