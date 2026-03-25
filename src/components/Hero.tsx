@@ -113,8 +113,6 @@ export function Hero() {
       >
         Your browser does not support the video tag.
       </video>
-        Your browser does not support the video tag.
-      </video>
 
       {/* Full-Width Navbar */}
       <motion.nav
