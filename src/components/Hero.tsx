@@ -4,11 +4,7 @@ import { motion } from 'framer-motion'
 import { Volume2, VolumeX, Menu, X } from 'lucide-react'
 import { useState, useRef, useEffect, useCallback } from 'react'
 
-const heroVideos = [
-  '/hero-video-1.mp4',
-  '/hero-video-2.mp4',
-  '/hero-video-3.mp4',
-]
+const heroVideo = '/hero-video-1.mp4'
 
 export function Hero() {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
