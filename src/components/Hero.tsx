@@ -7,7 +7,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 const heroVideo = '/hero-video-1.mp4'
 
 export function Hero() {
-  const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
+  
   const [isMuted, setIsMuted] = useState(true)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -106,14 +106,13 @@ export function Hero() {
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover scale-110"
         autoPlay
+        loop
         muted
         playsInline
-        onEnded={() => {
-          setCurrentVideoIndex((prev) => (prev + 1) % heroVideos.length)
-        }}
-        key={currentVideoIndex}
-        src={heroVideos[currentVideoIndex]}
+        src={heroVideo}
       >
+        Your browser does not support the video tag.
+      </video>
         Your browser does not support the video tag.
       </video>
 
